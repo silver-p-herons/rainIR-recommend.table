@@ -9,7 +9,7 @@
 <link href="style.css" rel="stylesheet" type="text/css" media="screen,print" />
 <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
 </head>
-<body class="diff"><script type="text/javascript" charset="utf-8" src="//asumi.shinobi.jp/encount"></script><div style="text-align: center;"><div style="display: inline-block; position: relative; z-index: 9999;"><script type="text/javascript" charset="utf-8" src="//asumi.shinobi.jp/fire?f=435"></script><script type="text/javascript" charset="utf-8" src="/__sys__inactive_message.js"></script></div></div>
+<body class="diff"><div style="text-align: center;"><div style="display: inline-block; position: relative; z-index: 9999;"></div></div>
 <p style="color:#ffffee">ここにタイトル<br />
 ここに説明<br />
 <br />
@@ -24,12 +24,12 @@
 $(document).ready(function(){
 	$.getJSON($("meta[name=bmstable]").attr("content"), function(header){
 		$.getJSON(header.data_url, function(information){
-			makeBMSTable(information,header.symbol);
+			makeBMSTable(information,header.symbol,header.name);
 		});
 	});
 });
 
-function makeBMSTable(info, mark) {
+function makeBMSTable(info, mark, tablename) {
     var x = "";
     var ev = "";
     var count = 0;
@@ -38,7 +38,7 @@ function makeBMSTable(info, mark) {
     info = [...info].sort((a, b) => a.level.localeCompare(b.level, "ja"));
     // 表のクリア
     obj.html("");
-    $("<tr height='20' style='color:white;background-color:#666666'><td align='center'>LV</td><td align='center'>タイトル</td></tr>").appendTo(obj);
+    $("<tr height='40' style='color:white;background-color:#AAAAAA'><td colspan='2' align='center'>" + "<b>" + tablename + "</b></td></tr>" + "<tr height='20' style='color:white;background-color:#666666'><td align='center'>LV</td><td align='center'>タイトル</td></tr>").appendTo(obj);
     var obj_sep = null;
     for (var i = 0; i < info.length; i++) {
         // 難度ごとの区切り
@@ -64,7 +64,6 @@ function makeBMSTable(info, mark) {
         $("<td width='30%'>" + mark + x + "</td>").appendTo(str);
         // タイトル
         $("<td width='70%'>" + "<a href='https://rianir.link/ranking?sha256=" + info[i].sha256 + "' target='_blank'>" + info[i].title + "</a></td>").appendTo(str);
-        // アーティスト
         str.appendTo(obj);
         count++;
     }
