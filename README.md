@@ -7,4 +7,4 @@ LR2oraja Endless Dream-rian（開発停止予定らしい？）<br>
 <br>
 <br>
 <br>
-2026 12/19
+2026 12
