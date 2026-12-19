@@ -38,7 +38,7 @@ function makeBMSTable(info, mark, tablename) {
     info = [...info].sort((a, b) => a.level.localeCompare(b.level, "ja"));
     // 表のクリア
     obj.html("");
-    $("<tr height='40' style='color:white;background-color:#AAAAAA'><td colspan='2' align='center'>" + "<b>" + tablename + "</b></td></tr>" + "<tr height='20' style='color:white;background-color:#666666'><td align='center'>LV</td><td align='center'>タイトル</td></tr>").appendTo(obj);
+    $("<tr height='40' style='color:white;background-color:#444444'><td colspan='2' align='center'>" + "<b>" + tablename + "</b></td></tr>" + "<tr height='20' style='color:white;background-color:#666666'><td align='center'>LV</td><td align='center'>タイトル</td></tr>").appendTo(obj);
     var obj_sep = null;
     for (var i = 0; i < info.length; i++) {
         // 難度ごとの区切り
