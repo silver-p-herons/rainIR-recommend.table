@@ -48,15 +48,15 @@ function makeBMSTable(info, mark, tablename) {
         str = $("<tr class='tr_update'></tr>");
         }
         // レベル表記
-        $("<td width='15%'>" + mark + x + "</td>").appendTo(str);
+        $("<td width='15%'>" + info[i].rank + "</td>").appendTo(str);
         // タイトル
-        $("<td width='35%'>" + "<a href='https://rianir.link/ranking?sha256=" + info[i].user_no + "' target='_blank'>" + info[i].display_name + "</a></td>").appendTo(str);
+        $("<td width='35%'>" + "<a href='https://silver-p-herons.github.io/rainIR-recommend.table/tables/table" + info[i].user_no + ".html" + "' target='_blank'>" + info[i].display_name + "</a></td>").appendTo(str);
         str.appendTo(obj);
         count++;
     }
     // 最後の区切り処理
     if (obj_sep != null) {
-        obj_sep.html("<td colspan='2' align='center'>" + "<b>" + mark + x + " (" + count + "譜面)</b></td>");
+        obj_sep.html("<td colspan='2' align='center'>" + "<b>" + mark + x + " (" + count + ")</b></td>");
     }
 }
 </script>
